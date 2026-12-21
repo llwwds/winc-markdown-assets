@@ -1,0 +1,16 @@
+{
+  "plugin.name": "Markdown Assets Sync",
+  "plugin.description": "Rename or move Markdown files together with their companion assets folder and update image links.",
+  "requires.python3": "Python 3 is required to run Markdown asset sync scripts.",
+  "setting.assetFolderTemplate.title": "Asset folder template",
+  "setting.assetFolderTemplate.description": "Relative to the Markdown file's directory; should match Winc's markdown.imageFolder (e.g. assets/${filename}).",
+  "setting.removeEmptyParentFolders.title": "Remove empty parent folders",
+  "setting.removeEmptyParentFolders.description": "Delete empty intermediate folders (such as an empty assets/ folder) inside the source directory after moving.",
+  "input.newName.title": "New Markdown file name",
+  "input.newName.description": "Enter the new name with or without extension (path separators are not allowed).",
+  "input.newName.placeholder": "new-note-name",
+  "input.targetDir.title": "Target folder",
+  "input.targetDir.description": "Choose the destination folder for the Markdown file and its companion asset folder.",
+  "command.rename": "Rename Markdown (Sync Assets & Links)",
+  "command.move": "Move Markdown (Sync Assets)"
+}

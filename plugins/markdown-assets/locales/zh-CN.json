@@ -1,0 +1,16 @@
+{
+  "plugin.name": "Markdown 附件同步",
+  "plugin.description": "重命名或移动 Markdown 文档时，同步重命名/移动配套的图片目录并更新文档内相对链接。",
+  "requires.python3": "运行 Markdown 附件同步脚本需要本机已安装 Python 3。",
+  "setting.assetFolderTemplate.title": "图片目录模板",
+  "setting.assetFolderTemplate.description": "相对于当前 Markdown 文件所在目录，建议与 Winc 的 markdown.imageFolder 保持一致（如 assets/${filename}）。",
+  "setting.removeEmptyParentFolders.title": "清理空父目录",
+  "setting.removeEmptyParentFolders.description": "移动配套图片目录后，若原文档所在目录下的中间目录（如空的 assets/）已为空则自动删除。",
+  "input.newName.title": "新文件名",
+  "input.newName.description": "输入新的 Markdown 文件名（可省略 .md 后缀，不能包含路径分隔符）。",
+  "input.newName.placeholder": "输入新文件名",
+  "input.targetDir.title": "目标目录",
+  "input.targetDir.description": "选择要将 Markdown 文档及配套图片目录移动到的目标文件夹。",
+  "command.rename": "重命名 Markdown（同步图片目录与链接）",
+  "command.move": "移动 Markdown（同步图片目录）"
+}

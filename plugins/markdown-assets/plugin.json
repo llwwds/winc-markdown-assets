@@ -1,0 +1,126 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "license": "MIT",
+  "id": "llwwds.markdown-assets",
+  "name": "%plugin.name%",
+  "version": "0.1.0",
+  "winc": ">=0.3.798",
+  "description": "%plugin.description%",
+  "permissions": [
+    {
+      "kind": "process",
+      "command": "python3",
+      "args": ["${plugin:dir}/scripts/sync_assets.py"]
+    }
+  ],
+  "requires": [
+    {
+      "program": "python3",
+      "message": "%requires.python3%"
+    }
+  ],
+  "contributes": {
+    "settings": [
+      {
+        "key": "assetFolderTemplate",
+        "title": "%setting.assetFolderTemplate.title%",
+        "description": "%setting.assetFolderTemplate.description%",
+        "type": "string",
+        "default": "assets/${filename}",
+        "placeholder": "assets/${filename}"
+      },
+      {
+        "key": "removeEmptyParentFolders",
+        "title": "%setting.removeEmptyParentFolders.title%",
+        "description": "%setting.removeEmptyParentFolders.description%",
+        "type": "boolean",
+        "default": true,
+        "flag": "--prune-empty-parents",
+        "offFlag": "--keep-empty-parents"
+      }
+    ],
+    "inputs": [
+      {
+        "key": "newName",
+        "title": "%input.newName.title%",
+        "description": "%input.newName.description%",
+        "type": "text",
+        "default": "${file:stem}",
+        "placeholder": "%input.newName.placeholder%",
+        "required": true,
+        "remember": false
+      },
+      {
+        "key": "targetDir",
+        "title": "%input.targetDir.title%",
+        "description": "%input.targetDir.description%",
+        "type": "folder",
+        "default": "${file:dir}",
+        "required": true,
+        "remember": false
+      }
+    ],
+    "commands": [
+      {
+        "id": "rename",
+        "title": "%command.rename%",
+        "shell": false,
+        "command": "python3",
+        "args": [
+          "${plugin:dir}/scripts/sync_assets.py",
+          "rename",
+          "--file",
+          "${file:path}",
+          "--new-name",
+          "${input:newName}",
+          "--asset-template",
+          "${setting:assetFolderTemplate}",
+          "${setting:removeEmptyParentFolders}"
+        ],
+        "cwd": "${file:dir}",
+        "in": "background",
+        "save": "file",
+        "output": { "to": "notify", "title": false },
+        "when": { "languages": ["markdown"] }
+      },
+      {
+        "id": "move",
+        "title": "%command.move%",
+        "shell": false,
+        "command": "python3",
+        "args": [
+          "${plugin:dir}/scripts/sync_assets.py",
+          "move",
+          "--file",
+          "${file:path}",
+          "--target-dir",
+          "${input:targetDir}",
+          "--asset-template",
+          "${setting:assetFolderTemplate}",
+          "${setting:removeEmptyParentFolders}"
+        ],
+        "cwd": "${file:dir}",
+        "in": "background",
+        "save": "file",
+        "output": { "to": "notify", "title": false },
+        "when": { "languages": ["markdown"] }
+      }
+    ],
+    "menus": [
+      {
+        "command": "llwwds.markdown-assets.rename",
+        "where": ["file", "tab", "editor"],
+        "icon": "winc:file",
+        "when": { "languages": ["markdown"] }
+      },
+      {
+        "command": "llwwds.markdown-assets.move",
+        "where": ["file", "tab", "editor"],
+        "icon": "winc:folder",
+        "when": { "languages": ["markdown"] }
+      }
+    ]
+  }
+}
